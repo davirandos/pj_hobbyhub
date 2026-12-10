@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/api/hobbies")
 public class HobbyController {
@@ -18,7 +20,7 @@ public class HobbyController {
     }
 
     @PostMapping
-    public ResponseEntity<HobbyResponse> create(@RequestBody CreateHobbyRequest request) {
+    public ResponseEntity<HobbyResponse> create(@Valid @RequestBody CreateHobbyRequest request) {
         HobbyResponse response = service.create(request);
          return ResponseEntity
             .created(URI.create("/api/hobbies/" + response.id()))

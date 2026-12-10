@@ -1,6 +1,8 @@
 package com.api.hobbyhub.hobby;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
@@ -36,5 +38,19 @@ class HobbyControllerTest {
             .andExpect(header().string("Location", "/api/hobbies/1"))
             .andExpect(jsonPath("$.id").value(1))
             .andExpect(jsonPath("$.name").value("Violão"));
+    }
+
+    @Test
+    void deveRetornar400QuandoNomeEstiverEmBranco() throws Exception {
+        when(service.create(any(CreateHobbyRequest.class)))
+        .thenReturn(new HobbyResponse(1L, "x", Frequency.WEEKLY, "x"));
+
+        mockMvc.perform(post("/api/hobbies")
+            .contentType(MediaType.APPLICATION_JSON)
+            .content("""
+                {"name":"","frequency":"WEEKLY","descricao":"x"}
+                """))
+            .andExpect(status().isBadRequest());
+            verify(service, never()).create(any());
     }
 }
