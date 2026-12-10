@@ -29,3 +29,17 @@ A maioria das decisões técnicas foi tomada com o objetivo de demonstrar e colo
 - Os pacotes são organizados por funcionalidades: `auth`, `profile` e `hobby`.
 - **Autenticação**: utilização do Spring Security com sessões armazenadas em cookies `HttpOnly`, proteção CSRF e senhas criptografadas com BCrypt.
 - Cada tarefa possui uma branch curta, commits seguindo o padrão **Conventional Commits** (`feat:`, `fix:`, `docs:`) e um Pull Request (PR). Um **commit atômico** representa uma alteração lógica, independente e que pode ser compreendida e revertida isoladamente.
+
+## API
+### POST /api/hobbies
+- Cria um hobby
+
+Requisição:
+```json
+{ "name": "Violão", "frequency": "WEEKLY", "description": "Treinar acordes" }
+```
+
+Respostas:
+- `201 Created`: hobby criado, com o cabeçalho `Location`.
+- `400 Bad Request`: `name` em branco ou acima de 100 caracteres, `frequency` ausente ou `descricao` acima de 500.
+- `frequency` aceita: `DAILY`, `WEEKLY`, `MONTHLY`, `OCCASIONALLY`.
